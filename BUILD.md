@@ -13,8 +13,8 @@ tests need `ffmpeg.exe`/`ffprobe.exe` to generate fixtures (`PICCUT_FFMPEG_TOOLS
   UCRT/system libraries. MSVC import libs come from FFmpeg's own install step (MSVC `lib.exe`).
 - Rebuild: `powershell -File build.ps1` (installs pacman packages, runs `build.sh`).
 - Exact configure line: `configuration.txt` (also embedded in the DLLs; `config.h` kept too).
-  The lists of demuxers, decoders, parsers, bsfs, filters and hwaccels are at the top of `build.sh`.
+  The lists of demuxers, muxers, decoders, encoders, parsers, bsfs, filters and hwaccels are at the
+  top of `build.sh`.
 
-Enabled externals: zlib, dav1d (AV1 decode, BSD), libvpl (QSV),
-AMF, ffnvcodec/NVENC headers, D3D11VA, DXVA2, Media Foundation (`h264_mf`).
-Encoders: `h264_amf h264_nvenc h264_qsv h264_mf aac`; muxers: `mp4 mov`.
+Enabled externals: zlib, dav1d (AV1 decode, BSD), libopus (Opus encode, BSD), libvpl (QSV),
+AMF, ffnvcodec/NVENC headers, D3D11VA, DXVA2, Media Foundation. Built with `--enable-small`.

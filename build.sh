@@ -9,7 +9,7 @@ VER=8.1.3
 SHA256=7138d28c96d9d3e3af4ee3d8cad72741f8ffb40da90c1112235dea3ecd3178a3
 HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 WORK=${WORK:-/a/tools/ffbuild}
-JOBS=${JOBS:-6}
+JOBS=${JOBS:-12}
 
 mkdir -p "$WORK"
 cd "$WORK"
@@ -29,7 +29,7 @@ DEMUXERS=(
   image_jpeg_pipe image_png_pipe image_webp_pipe image_bmp_pipe image_gif_pipe image_tiff_pipe
   image_j2k_pipe image_pam_pipe image_psd_pipe
 )
-MUXERS=(mp4 mov)
+MUXERS=(mp4 mov matroska avi webm ipod mp3 wav flac gif)
 PARSERS=(
   aac aac_latm ac3 av1 bmp dca dnxhd flac gif h263 h264 hevc jpeg2000 mjpeg mlp mpeg4video
   mpegaudio mpegvideo opus png vorbis vp3 vp8 vp9 vc1 webp amr cavsvideo tak
@@ -47,10 +47,15 @@ AUDIO_DECODERS=(
   pcm_alaw pcm_mulaw pcm_s16le_planar pcm_s24daud pcm_s8_planar pcm_s64le pcm_s64be
   adpcm_ima_wav adpcm_ima_qt adpcm_ms adpcm_swf adpcm_yamaha adpcm_g722 adpcm_g726
 )
-ENCODERS=(h264_amf h264_nvenc h264_qsv h264_mf aac)
+ENCODERS=(
+  h264_amf h264_nvenc h264_qsv h264_mf
+  hevc_amf hevc_nvenc hevc_qsv hevc_mf
+  av1_amf av1_nvenc av1_qsv av1_mf
+  aac mp3_mf flac pcm_s16le libopus gif
+)
 BSFS=(
-  aac_adtstoasc h264_mp4toannexb hevc_mp4toannexb extract_extradata null vp9_superframe_split
-  vp9_superframe av1_frame_split av1_frame_merge
+  aac_adtstoasc h264_mp4toannexb hevc_mp4toannexb extract_extradata dump_extra null
+  vp9_superframe_split vp9_superframe av1_frame_split av1_frame_merge av1_metadata
 )
 # Only the audio tempo graph in core/src/ff/decode.rs plus the auto-inserted converters.
 FILTERS=(abuffer abuffersink atempo aformat aresample anull buffer buffersink format null)
@@ -64,12 +69,12 @@ HWACCELS=(
 cd "build-$VER"
 "../src-$VER/configure" \
   --prefix="$HERE" --arch=x86_64 --target-os=mingw32 \
-  --enable-shared --disable-static \
+  --enable-shared --disable-static --enable-small \
   --disable-programs --disable-doc --disable-debug --disable-autodetect --disable-network \
   --disable-avdevice --disable-everything \
   --enable-zlib --enable-d3d11va --enable-dxva2 --enable-mediafoundation \
   --enable-amf --enable-ffnvcodec --enable-nvenc --enable-libvpl \
-  --enable-libdav1d \
+  --enable-libdav1d --enable-libopus \
   --enable-protocol=file \
   --enable-demuxer="$(csv "${DEMUXERS[@]}")" \
   --enable-muxer="$(csv "${MUXERS[@]}")" \

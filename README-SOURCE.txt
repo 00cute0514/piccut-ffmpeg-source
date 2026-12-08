@@ -23,7 +23,7 @@ Contents of the repository
 Toolchain (MSYS2 UCRT64): mingw-w64-ucrt-x86_64-gcc 16.2.0-6, nasm, pkgconf, make.
 Statically linked external libraries (MSYS2 UCRT64 packages, built from their
 upstream sources, which are not part of this repository; all permissively licensed):
-  dav1d 1.5.4 (BSD-2-Clause), libvpl 2.17.0 (MIT), zlib 1.3.2 (zlib), winpthreads
+  dav1d 1.5.4 (BSD-2-Clause), opus 1.6.1 (BSD-3-Clause), libvpl 2.17.0 (MIT), zlib 1.3.2 (zlib), winpthreads
   (MIT/ZPL/public domain), GCC runtime libgcc/libstdc++ 16.2.0 (GPL-3.0 with GCC
   Runtime Library Exception).
   Header-only: AMF headers 1.5.3 (MIT), ffnvcodec headers 13.0.19.0 (MIT).
